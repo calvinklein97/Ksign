@@ -71,6 +71,9 @@ struct SettingsView: View {
 					NavigationLink(destination: InstallationView()) {
                         Label(.localized("Installation"), systemImage: "server.rack")
                     }
+					NavigationLink(destination: AppleTVSettingsView()) {
+                        Label(.localized("Apple TV"), systemImage: "appletv")
+                    }
 				}
 				
 				BackupSection()
