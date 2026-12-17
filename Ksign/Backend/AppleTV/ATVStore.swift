@@ -32,10 +32,19 @@ final class ATVStore: ObservableObject {
 		didSet { UserDefaults.standard.set(serverAddress, forKey: Self.serverAddressKey) }
 	}
 
+	static let allowMissingEntitlementsKey = "CaliSign.appleTV.allowMissingEntitlements"
+
+	/// Sign even when the profile does not grant every entitlement the app
+	/// requests (iCloud, App Groups …). Those features may not work, the app does.
+	@Published var allowMissingEntitlements: Bool {
+		didSet { UserDefaults.standard.set(allowMissingEntitlements, forKey: Self.allowMissingEntitlementsKey) }
+	}
+
 	@Published private(set) var devices: [ATVKnownDevice] = []
 
 	private init() {
 		serverAddress = UserDefaults.standard.string(forKey: Self.serverAddressKey) ?? ""
+		allowMissingEntitlements = UserDefaults.standard.object(forKey: Self.allowMissingEntitlementsKey) as? Bool ?? true
 		if
 			let data = UserDefaults.standard.data(forKey: Self._devicesKey),
 			let decoded = try? JSONDecoder().decode([ATVKnownDevice].self, from: data)

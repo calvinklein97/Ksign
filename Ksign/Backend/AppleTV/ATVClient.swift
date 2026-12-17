@@ -128,12 +128,15 @@ final class ATVClient {
 
 	/// Queues an installation with an external signing identity. The IPA is
 	/// streamed from `ipaURL`; atvloadly signs it with the identity and installs it.
-	func install(ipaURL: URL, uploadName: String, deviceID: String, identityID: UInt) async throws {
+	func install(ipaURL: URL, uploadName: String, deviceID: String, identityID: UInt, allowMissingEntitlements: Bool) async throws {
 		var form = ATVMultipartForm()
 		form.addField("device_id", deviceID)
 		form.addField("device_type", "AppleTV")
 		form.addField("signing_mode", "external_certificate")
 		form.addField("signing_identity_id", String(identityID))
+		if allowMissingEntitlements {
+			form.addField("allow_missing_entitlements", "true")
+		}
 		let body = try form.writeToFile(fileField: "file", filename: uploadName, fileURL: ipaURL)
 		defer { try? FileManager.default.removeItem(at: body) }
 

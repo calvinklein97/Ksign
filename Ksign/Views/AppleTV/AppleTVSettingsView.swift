@@ -57,6 +57,12 @@ struct AppleTVSettingsView: View {
 			}
 
 			Section {
+				Toggle(String.localized("Allow Missing Entitlements"), isOn: $_store.allowMissingEntitlements)
+			} footer: {
+				Text(.localized("Installs apps even when your profile does not grant everything they request, such as iCloud or App Groups. The app runs, but those features may not work."))
+			}
+
+			Section {
 				if _store.devices.isEmpty {
 					Text(.localized("No Apple TVs loaded yet."))
 						.font(.footnote)

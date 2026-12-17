@@ -154,7 +154,8 @@ final class ATVInstallManager: ObservableObject {
 					ipaURL: ipa,
 					uploadName: uploadName,
 					deviceID: device.deviceID,
-					identityID: identity.id
+					identityID: identity.id,
+					allowMissingEntitlements: ATVStore.shared.allowMissingEntitlements
 				)
 
 				// 4. Wait for the result
