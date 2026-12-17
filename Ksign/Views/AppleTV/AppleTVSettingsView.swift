@@ -24,6 +24,7 @@ struct AppleTVSettingsView: View {
 	@State private var _loadError: String?
 	/// Decoded profiles by certificate UUID, read once per appearance.
 	@State private var _profiles: [String: Certificate] = [:]
+	@State private var _isPairing = false
 
 	var body: some View {
 		Form {
@@ -70,6 +71,12 @@ struct AppleTVSettingsView: View {
 					}
 				}
 				Button {
+					_isPairing = true
+				} label: {
+					Label(.localized("Pair New Apple TV"), systemImage: "plus.circle")
+				}
+				.disabled(!_store.hasServer)
+				Button {
 					Task { await _loadDevices() }
 				} label: {
 					Label(.localized("Load Apple TVs from atvloadly"), systemImage: "arrow.clockwise")
@@ -83,11 +90,14 @@ struct AppleTVSettingsView: View {
 			} header: {
 				Text(.localized("Apple TVs"))
 			} footer: {
-				Text(.localized("Only certificates with a tvOS profile that lists the UDID of the Apple TV can be chosen. Pair new Apple TVs in the atvloadly web page first."))
+				Text(.localized("Only certificates with a tvOS profile that lists the UDID of the Apple TV can be chosen. Put the Apple TV in pairing mode to pair it from here."))
 			}
 		}
 		.navigationTitle(String.localized("Apple TV"))
 		.navigationBarTitleDisplayMode(.inline)
+		.sheet(isPresented: $_isPairing) {
+			AppleTVPairView()
+		}
 		.onAppear(perform: _readProfiles)
 		.onDisappear(perform: _saveAddress)
 	}

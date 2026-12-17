@@ -81,6 +81,20 @@ final class ATVClient {
 		return result ?? []
 	}
 
+	/// Scans the network for devices, paired or waiting to be paired.
+	func scan() async throws -> [ATVDevice] {
+		let result: [ATVDevice]? = try await _getOptional("api/scan")
+		return result ?? []
+	}
+
+	/// WebSocket address of the pairing endpoint.
+	var pairingSocketURL: URL? {
+		guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else { return nil }
+		components.scheme = components.scheme == "https" ? "wss" : "ws"
+		components.path = "/ws/pair"
+		return components.url
+	}
+
 	func identities() async throws -> [ATVSigningIdentity] {
 		let result: [ATVSigningIdentity]? = try await _getOptional("api/signing/identities")
 		return result ?? []
